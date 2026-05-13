@@ -70,6 +70,13 @@ export class EventsService {
     return event;
   }
 
+  releaseSeat(eventId: number): EventEntity {
+    const event = this.getByIdOrThrow(eventId);
+    event.reservedSeats = Math.max(0, event.reservedSeats - 1);
+    event.updatedAt = new Date();
+    return event;
+  }
+
   private isValidTransition(current: EventStatus, next: EventStatus): boolean {
     const transitions: Record<EventStatus, EventStatus[]> = {
       [EventStatus.Draft]: [EventStatus.Pending],

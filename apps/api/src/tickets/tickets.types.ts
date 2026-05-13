@@ -1,5 +1,7 @@
 export enum TicketStatus {
   Reserved = "RESERVED",
+  Confirmed = "CONFIRMED",
+  Cancelled = "CANCELLED",
 }
 
 export interface TicketEntity {
