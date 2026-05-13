@@ -1,0 +1,17 @@
+{
+  "name": "project-component",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Modular event ticketing and venue management backend monorepo.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @project-component/api",
+    "start": "npm run start --workspace @project-component/api",
+    "start:dev": "npm run start:dev --workspace @project-component/api",
+    "test": "npm run test --workspace @project-component/api",
+    "test:watch": "npm run test:watch --workspace @project-component/api"
+  }
+}
