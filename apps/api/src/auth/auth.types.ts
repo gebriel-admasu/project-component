@@ -6,3 +6,11 @@ export interface AuthUser {
   password: string;
   role: AuthRole;
 }
+
+export interface AuthSession {
+  token: string;
+  userId: number;
+  username: string;
+  role: AuthRole;
+  createdAt: Date;
+}
