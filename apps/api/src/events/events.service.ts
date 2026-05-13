@@ -1,5 +1,7 @@
 import {
+  BadRequestException,
   Injectable,
+  NotFoundException,
 } from "@nestjs/common";
 import { CreateEventDto } from "./dto/create-event.dto";
 import { EventEntity, EventStatus } from "./events.types";
@@ -28,5 +30,37 @@ export class EventsService {
 
   findAll(): EventEntity[] {
     return [...this.events];
+  }
+
+  updateStatus(id: number, nextStatus: EventStatus): EventEntity {
+    const event = this.getByIdOrThrow(id);
+    if (!this.isValidTransition(event.status, nextStatus)) {
+      throw new BadRequestException(
+        `Invalid status transition from ${event.status} to ${nextStatus}`,
+      );
+    }
+
+    event.status = nextStatus;
+    event.updatedAt = new Date();
+    return event;
+  }
+
+  getByIdOrThrow(id: number): EventEntity {
+    const event = this.events.find((candidate) => candidate.id === id);
+    if (!event) {
+      throw new NotFoundException(`Event ${id} not found`);
+    }
+
+    return event;
+  }
+
+  private isValidTransition(current: EventStatus, next: EventStatus): boolean {
+    const transitions: Record<EventStatus, EventStatus[]> = {
+      [EventStatus.Draft]: [EventStatus.Pending],
+      [EventStatus.Pending]: [EventStatus.Published],
+      [EventStatus.Published]: [],
+    };
+
+    return transitions[current].includes(next);
   }
 }
