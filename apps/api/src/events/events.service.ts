@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -51,6 +52,21 @@ export class EventsService {
       throw new NotFoundException(`Event ${id} not found`);
     }
 
+    return event;
+  }
+
+  reserveSeat(eventId: number): EventEntity {
+    const event = this.getByIdOrThrow(eventId);
+    if (event.status !== EventStatus.Published) {
+      throw new BadRequestException("Only published events can accept reservations");
+    }
+
+    if (event.reservedSeats >= event.capacity) {
+      throw new ConflictException("Event capacity is full");
+    }
+
+    event.reservedSeats += 1;
+    event.updatedAt = new Date();
     return event;
   }
 
